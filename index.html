@@ -1,145 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
     <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/x-icon" href="./assets/iconWhite.png" />
-        <link rel="stylesheet" href="./sass/main.min.css">
-        <link rel="stylesheet" href="styles.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500&display=swap" rel="stylesheet">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
-            crossorigin="anonymous"></script>
-        <title>WD20P - RPSLS</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#0d0f14" />
+        <meta
+            name="description"
+            content="Rock, Paper, Scissors, Lizard, Spock — a best-of-five browser game against the computer."
+        />
+        <title>Rock · Paper · Scissors · Lizard · Spock</title>
+        <link rel="icon" type="image/webp" href="./assets/iconWhite.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./styles.css" />
     </head>
 
-    <body class="bg-dark">
-        <nav class="navbar bg-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">
-                    <img src="./assets/FullnameIcon.png" alt="GeloBaring" class="w-50">
-                </a>
-            </div>
-        </nav>
-        <!-- This is the start of the full content -->
-        <h1 class="display-5 fw-bold text-light text-center py-5">Rock, Paper, Scissors, Lizard, Spock
-        </h1>
-        <main class="maincontent container-fluid" id="main-game">
+    <body>
+        <img
+            class="sheldon"
+            src="./assets/sheldon.webp"
+            alt=""
+            aria-hidden="true"
+        />
 
-            <!-- Can put modal here for game explanation -->
-            <article class="container-fluid text-center mb-5">
-                <button class="btn btn-outline-light text-center w-25" data-bs-toggle="modal"
-                    data-bs-target="#gameRules">Game Rules</button>
-                <!-- Modal -->
-                <div class="modal fade" id="gameRules" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-                    aria-labelledby="gameRulesLabel" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h1 class="modal-title fs-5" id="gameRulesLabel">How to Play</h1>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
+        <header class="topbar">
+            <a class="brand" href="./index.html">
+                <img
+                    src="./assets/FullnameIcon.png"
+                    alt="Gelo Baring"
+                    width="132"
+                    height="26"
+                />
+            </a>
+            <button class="btn btn-ghost" type="button" id="rulesBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                        d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 13.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm.2-9.7c2 0 3.5 1.1 3.5 2.9 0 1.2-.6 1.9-1.5 2.5-.8.5-1.1.9-1.1 1.7v.3h-1.9v-.5c0-1.3.5-1.9 1.4-2.5.7-.5 1.1-.8 1.1-1.4 0-.6-.5-1-1.4-1-.9 0-1.6.5-2 1.3l-1.6-1c.7-1.4 2-2.3 3.5-2.3Z"
+                    />
+                </svg>
+                How to play
+            </button>
+        </header>
 
-                                <p class="lead fst-italic text-start">
-                                    "Scissors cuts paper, paper covers rock, rock crushes lizard,
-                                    lizard poisons Spock, Spock smashes scissors, scissors decapitates lizard,
-                                    lizard
-                                    eats paper, paper disproves Spock, Spock vaporizes rock, and as it always has,
-                                    rock
-                                    crushes scissors."
-                                </p>
-                                <img src="./assets/RPSLSInstruction.png" class="img-thumbnail" />
+        <main class="shell">
+            <section class="hero">
+                <p class="eyebrow">Best of five · human vs. bot</p>
+                <h1>
+                    Rock <span>Paper</span> <span>Scissors</span>
+                    <span>Lizard</span> <span>Spock</span>
+                </h1>
+                <p class="lede">
+                    Five throws, ten ways to win. Pick a hand and see how the
+                    round resolves.
+                </p>
+            </section>
 
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- This is the scoreboard part -->
-            <section
-                class="container-fluid scoreboard d-flex justify-content-around align-items-center border rounded-4 w-50 py-3 mb-2"
-                id="score-board">
-                <div class="scores playerScore" id="playerScore">
-                    <h2 class="h2 text-light">🫵</h2>
-                    <p class="pfinalScore text-light text-center lead">0</p>
+            <section class="scoreboard" aria-label="Scoreboard">
+                <div class="score" data-side="player">
+                    <p class="score-label">You</p>
+                    <p class="score-value" id="playerScore">0</p>
+                    <div class="pips" id="playerPips" aria-hidden="true"></div>
                 </div>
 
-                <div class="scores computerScore" id="computerScore">
-                    <h2 class="cFinalScore h2 text-light">🤖</h2>
-                    <p class="text-light text-center lead">0</p>
+                <div class="score-mid">
+                    <p class="target">First to</p>
+                    <p class="target-value">5</p>
+                    <p class="round-count" id="roundCount">Round 0</p>
+                </div>
+
+                <div class="score" data-side="bot">
+                    <p class="score-label">Bot</p>
+                    <p class="score-value" id="botScore">0</p>
+                    <div class="pips" id="botPips" aria-hidden="true"></div>
                 </div>
             </section>
 
-            <!-- Interactive area -->
-            <section
-                class="theGame container-fluid text-center justify-content-center align-items-center p-5 my-4 border border-2 rounded-5 w-50"
-                id="mainGameHands">
-                <!-- This is where the choices are -->
-                <div class="playerChoices my-2" id="playBtns">
-                    <button class="btn btn-light btn-lg my-2 rock">rock</button>
-                    <button class="btn btn-light btn-lg my-2 paper">paper</button>
-                    <button class="btn btn-light btn-lg my-2 scissors">scissors</button>
-                    <button class="btn btn-light btn-lg my-2 lizard">lizard</button>
-                    <button class="btn btn-light btn-lg my-2 spock">spock</button>
+            <section class="arena">
+                <div class="stage">
+                    <figure class="hand" id="playerHand">
+                        <img
+                            src="./assets/rock.png"
+                            alt="Your throw: rock"
+                            width="142"
+                            height="142"
+                            id="playerHandImg"
+                        />
+                        <figcaption>You</figcaption>
+                    </figure>
+
+                    <p class="versus" aria-hidden="true">vs</p>
+
+                    <figure class="hand bot" id="botHand">
+                        <img
+                            src="./assets/rock.png"
+                            alt="Bot throw: rock"
+                            width="142"
+                            height="142"
+                            id="botHandImg"
+                        />
+                        <figcaption>Bot</figcaption>
+                    </figure>
                 </div>
 
-                <h2 class="winner text-light my-5">Choose your hand</h2>
+                <p class="callout" id="result" role="status" aria-live="polite">
+                    Choose your throw to start.
+                </p>
 
-                <!-- This is the part where the hands are -->
-                <div class="hands p-3" id="handImgs">
-                    <img src="./assets/rock.png" class="playerHand img-fluid" />
-                    <img src="./assets/rock.png" class="computerHand img-fluid" />
+                <div class="picks" role="group" aria-label="Choose your throw">
+                    <button
+                        class="pick"
+                        type="button"
+                        data-choice="rock"
+                        style="--tone: #ff9a8f"
+                    >
+                        <img
+                            src="./assets/rock.png"
+                            alt=""
+                            width="72"
+                            height="72"
+                        />
+                        <span>Rock</span>
+                        <kbd>1</kbd>
+                    </button>
+                    <button
+                        class="pick"
+                        type="button"
+                        data-choice="paper"
+                        style="--tone: #ffe08a"
+                    >
+                        <img
+                            src="./assets/paper.png"
+                            alt=""
+                            width="72"
+                            height="72"
+                        />
+                        <span>Paper</span>
+                        <kbd>2</kbd>
+                    </button>
+                    <button
+                        class="pick"
+                        type="button"
+                        data-choice="scissors"
+                        style="--tone: #f5a3d7"
+                    >
+                        <img
+                            src="./assets/scissors.png"
+                            alt=""
+                            width="72"
+                            height="72"
+                        />
+                        <span>Scissors</span>
+                        <kbd>3</kbd>
+                    </button>
+                    <button
+                        class="pick"
+                        type="button"
+                        data-choice="lizard"
+                        style="--tone: #9af5c6"
+                    >
+                        <img
+                            src="./assets/lizard.png"
+                            alt=""
+                            width="72"
+                            height="72"
+                        />
+                        <span>Lizard</span>
+                        <kbd>4</kbd>
+                    </button>
+                    <button
+                        class="pick"
+                        type="button"
+                        data-choice="spock"
+                        style="--tone: #8fd3ff"
+                    >
+                        <img
+                            src="./assets/spock.png"
+                            alt=""
+                            width="72"
+                            height="72"
+                        />
+                        <span>Spock</span>
+                        <kbd>5</kbd>
+                    </button>
                 </div>
 
+                <div class="arena-footer">
+                    <button class="btn btn-primary" type="button" id="resetBtn">
+                        New match
+                    </button>
+                    <p class="tie-count" id="tieCount" hidden></p>
+                </div>
             </section>
-            <!-- match history ugh cram mode -->
-            <section class="container w-50">
-                <h2 class="lead fw-bold text-center text-light display-6 my-4 p-4">Match History</h2>
-                <div class="bg-transparent text-center">
-                    <table id="matchHistory" class="table table-transparent  text-light">
+
+            <section class="history" aria-labelledby="historyTitle">
+                <div class="history-head">
+                    <h2 id="historyTitle">Match history</h2>
+                    <p class="history-note">Newest first</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
                         <thead>
-                            <th class=" text-warning">Your Hand</th>
-                            <th class="text-info">Bot Hand</th>
-                            <th class="text-success">Result</th>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Your throw</th>
+                                <th scope="col">Bot throw</th>
+                                <th scope="col">Result</th>
+                            </tr>
                         </thead>
-                        <!-- <tr>
-                            <td id="pHand"></td>
-                            <td id="cHand"></td>
-                        </tr> -->
+                        <tbody id="historyBody">
+                            <tr class="empty-row">
+                                <td colspan="4">No rounds played yet.</td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </section>
         </main>
 
-        <!-- Footer start -->
-        <br><br>
-        <footer class="bottom container-fluid py-1 my-1 w-50">
-            <ul class="nav justify-content-center pb-1 mb-1 border-bottom">
-                <li><a href="https://twitter.com/gelogabz" class="nav-link px-2 text-primary" target="_blank"><i
-                            class="nav-item bi bi-twitter"></i></a></li>
-                <li><a href="https://www.instagram.com/thegeloman/" class="nav-link px-2 text-primary"
-                        target="_blank"><i class="bi bi-instagram"></i></a></li>
-                <li><a href="https://github.com/gelogabz" class="nav-link px-2 text-primary" target="_blank"><i
-                            class="bi bi-github"></i></a></li>
-                <li><a href="https://www.reddit.com/user/gelogabz" class="nav-link px-2 text-primary" target="_blank"><i
-                            class="bi bi-reddit"></i></a></li>
-            </ul>
-            <p class="text-center text-muted">&copy;2022 <br>Gelo Baring for WD20P </p>
+        <footer class="site-footer">
+            <nav aria-label="Social links">
+                <a
+                    href="https://github.com/gelogabz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.6 8c-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.5.1 2.8a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"
+                        />
+                    </svg>
+                </a>
+            </nav>
+            <p>&copy; 2022–2026 Gelo Baring</p>
         </footer>
-        <!-- Footer end -->
 
-        <script src="app.js"></script>
+        <dialog id="rulesDialog" class="rules" aria-labelledby="rulesTitle">
+            <div class="rules-head">
+                <h2 id="rulesTitle">How to play</h2>
+                <form method="dialog">
+                    <button
+                        class="btn btn-ghost icon-btn"
+                        type="submit"
+                        aria-label="Close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6L17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"
+                            />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <p class="rules-copy">
+                Scissors cuts paper, paper covers rock, rock crushes lizard,
+                lizard poisons Spock, Spock smashes scissors, scissors
+                decapitates lizard, lizard eats paper, paper disproves Spock,
+                Spock vaporizes rock, and as it always has, rock crushes
+                scissors.
+            </p>
+            <img
+                class="rules-chart"
+                src="./assets/rules.webp"
+                width="1024"
+                height="1024"
+                alt="Diagram of the five throws and which throws beat which."
+            />
+            <p class="rules-foot">
+                First to five points wins the match. Ties replay without
+                scoring.
+            </p>
+        </dialog>
+
+        <script src="./app.js"></script>
     </body>
-
 </html>
